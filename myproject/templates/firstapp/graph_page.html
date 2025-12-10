@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Transaction Graphs{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/graph.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2>Transaction Data Visualizations</h2>
+
+  <div class="filter-row">
+    <div class="filter-group">
+      <label for="timeFilter">Select Time:</label>
+      <select id="timeFilter" class="styled-select">
+        <option value="thisMonth">This Month</option>
+        <option value="overall" selected>Overall</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="plotSelector">Select Plot Type:</label>
+      <select id="plotSelector" class="styled-select">
+        <option value="lineTime">Monthly Spending Trend</option>
+        <option value="cumulativeTrend">Cumulative Spending Trend</option>
+        <option value="pieType">Transaction Type Breakdown</option>
+        <option value="barCategory">Category-wise Expenditure</option>
+        <option value="topCategories">Top Categories</option>
+        <option value="stackedFamily">Family Member Spending</option>
+        <option value="piePayment">Payment Method Distribution</option>
+        <option value="pieStatus">Transaction Status Distribution</option>
+        <option value="bubbleCategory">Category Bubble Chart</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <canvas id="transactionChart"></canvas>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{{ block.super }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('transactionChart')?.getContext('2d');
+
+const datasets = {
+  monthlySpending: {
+    overall: JSON.parse('{{ monthly_spending_json_overall|safe }}'),
+    thisMonth: JSON.parse('{{ monthly_spending_json_month|safe }}')
+  },
+  transactionTypes: {
+    overall: JSON.parse('{{ transaction_types_json_overall|safe }}'),
+    thisMonth: JSON.parse('{{ transaction_types_json_month|safe }}')
+  },
+  categories: {
+    overall: JSON.parse('{{ categories_json_overall|safe }}'),
+    thisMonth: JSON.parse('{{ categories_json_month|safe }}')
+  },
+  familyMembers: {
+    overall: JSON.parse('{{ family_members_json_overall|safe }}'),
+    thisMonth: JSON.parse('{{ family_members_json_month|safe }}')
+  },
+  paymentMethods: {
+    overall: JSON.parse('{{ payment_methods_json_overall|safe }}'),
+    thisMonth: JSON.parse('{{ payment_methods_json_month|safe }}')
+  },
+  statusDistribution: {
+    overall: JSON.parse('{{ status_distribution_json_overall|safe }}'),
+    thisMonth: JSON.parse('{{ status_distribution_json_month|safe }}')
+  }
+};
+
+let currentTimeFilter = 'overall';
+let chartInstance = null;
+
+function getData(name) {
+  return datasets[name][currentTimeFilter];
+}
+
+function createLineChart(ctx, data, title) {
+  return new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: data.map(x => x.date),
+      datasets: [{
+        label: title,
+        data: data.map(x => x.amount),
+        borderColor: 'rgba(41,128,185,1)',
+        backgroundColor: 'rgba(41,128,185,0.3)',
+        fill: true,
+        tension: 0.3,
+        pointRadius: 4,
+        pointHoverRadius: 7
+      }]
+    },
+    options: {
+      responsive: true,
+      interaction: {mode: 'index', intersect: false},
+      plugins: {legend: {labels: {color: '#34495e'}}},
+      scales: {
+        x: {ticks: {color: '#34495e'}, grid: {color: '#ecf0f1'}},
+        y: {beginAtZero: true, ticks: {color: '#34495e'}, grid: {color: '#ecf0f1'}}
+      }
+    }
+  });
+}
+
+function createCumulativeLineChart(ctx, data) {
+  let sum = 0;
+  const cumulative = data.map(x => { sum += x.amount; return sum; });
+  return new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: data.map(x => x.date),
+      datasets: [{
+        label: "Cumulative Spending",
+        data: cumulative,
+        borderColor: 'rgba(231,76,60,1)',
+        backgroundColor: 'rgba(231,76,60,0.3)',
+        fill: true,
+        tension: 0.3,
+        pointRadius: 4,
+        pointHoverRadius: 7
+      }]
+    },
+    options: {
+      responsive: true,
+      interaction: {mode: 'index', intersect: false},
+      plugins: {legend: {labels: {color: '#34495e'}}},
+      scales: {
+        x: {ticks: {color: '#34495e'}, grid: {color: '#ecf0f1'}},
+        y: {beginAtZero: true, ticks: {color: '#34495e'}, grid: {color: '#ecf0f1'}}
+      }
+    }
+  });
+}
+
+function createPieChart(ctx, data, title) {
+  const colors = ['#2980b9', '#27ae60', '#f39c12', '#8e44ad', '#c0392b', '#9b59b6', '#16a085', '#d35400'];
+  return new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: data.map(x => x.label),
+      datasets: [{ label: title, data: data.map(x => x.value), backgroundColor: colors }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {position: 'right', labels: {color: '#34495e', font: {weight: '600'}}},
+        tooltip: {enabled: true}
+      }
+    }
+  });
+}
+
+function createBarChart(ctx, data, title) {
+  return new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: data.map(x => x.label),
+      datasets: [{
+        label: title,
+        data: data.map(x => x.value),
+        backgroundColor: 'rgba(41,128,185,0.7)',
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: {beginAtZero: true, ticks: {color: '#34495e'}, grid: {color: '#ecf0f1'}},
+        x: {ticks: {color: '#34495e'}, grid: {color: '#ecf0f1'}}
+      },
+      plugins: {
+        legend: {labels: {color: '#34495e'}}
+      }
+    }
+  });
+}
+
+function createTopCategoriesChart(ctx, data) {
+  const sorted = [...data].sort((a,b) => b.value - a.value).slice(0, 5);
+  return createBarChart(ctx, sorted, "Top Categories");
+}
+
+function createStackedBarChart(ctx, familyData) {
+  const labels = Array.from(new Set(familyData.flatMap(fm => (fm.data || []).map(c => c.label))));
+  const datasets = familyData.map((fm, idx) => ({
+    label: fm.label,
+    data: labels.map(label => (fm.data || []).find(c => c.label === label)?.value || 0),
+    backgroundColor: `hsl(${idx * 57 % 360}, 70%, 60%)`,
+    borderRadius: 4
+  }));
+  return new Chart(ctx, {
+    type: 'bar',
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      scales: {
+        x: { stacked: true, ticks: {color: '#34495e'}, grid: {color: '#ecf0f1'}},
+        y: { stacked: true, beginAtZero: true, ticks: {color: '#34495e'}, grid: {color: '#ecf0f1'}}
+      },
+      plugins: {
+        legend: {labels: {color: '#34495e'}}
+      }
+    }
+  });
+}
+
+function createBubbleChart(ctx, data) {
+  const ds = data.map((cat, idx) => ({
+    label: cat.label,
+    data: [{ x: idx + 1, y: cat.value, r: Math.sqrt(cat.value) * 2 }],
+    backgroundColor: `hsl(${idx * 70 % 360}, 70%, 60%)`
+  }));
+  return new Chart(ctx, {
+    type: 'bubble',
+    data: { datasets: ds },
+    options: {
+      responsive: true,
+      scales: {
+        x: { title: { display: true, text: "Category Index" }, ticks: {color: '#34495e'}, grid: {color: '#ecf0f1'}},
+        y: { title: { display: true, text: "Value" }, beginAtZero: true, ticks: {color: '#34495e'}, grid: {color: '#ecf0f1'}}
+      },
+      plugins: {
+        legend: {labels: {color: '#34495e'}}
+      }
+    }
+  });
+}
+
+function renderChart(plotType) {
+  if (chartInstance) chartInstance.destroy();
+  switch (plotType) {
+    case 'lineTime': chartInstance = createLineChart(ctx, getData('monthlySpending'), 'Monthly Spending'); break;
+    case 'cumulativeTrend': chartInstance = createCumulativeLineChart(ctx, getData('monthlySpending')); break;
+    case 'pieType': chartInstance = createPieChart(ctx, getData('transactionTypes'), 'Transaction Types'); break;
+    case 'barCategory': chartInstance = createBarChart(ctx, getData('categories'), 'Categories'); break;
+    case 'topCategories': chartInstance = createTopCategoriesChart(ctx, getData('categories')); break;
+    case 'stackedFamily': chartInstance = createStackedBarChart(ctx, getData('familyMembers')); break;
+    case 'piePayment': chartInstance = createPieChart(ctx, getData('paymentMethods'), 'Payment Methods'); break;
+    case 'pieStatus': chartInstance = createPieChart(ctx, getData('statusDistribution'), 'Status Distribution'); break;
+    case 'bubbleCategory': chartInstance = createBubbleChart(ctx, getData('categories')); break;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderChart(document.getElementById('plotSelector').value);
+  document.getElementById('plotSelector').addEventListener('change', e => renderChart(e.target.value));
+  document.getElementById('timeFilter').addEventListener('change', e => {
+    currentTimeFilter = e.target.value;
+    renderChart(document.getElementById('plotSelector').value);
+  });
+});
+</script>
+{% endblock %}

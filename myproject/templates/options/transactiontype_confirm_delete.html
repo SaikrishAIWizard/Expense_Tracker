@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Delete Transaction Type{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/options_delete.css' %}">
+{% endblock %}
+{% block content %}
+<h3>Confirm Delete</h3>
+<p>Are you sure you want to delete transaction type: <strong>{{ transaction_type.name }}</strong>?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Yes, Delete</button>
+  <a href="{% url 'transactiontype_list' %}">Cancel</a>
+</form>
+{% endblock %}

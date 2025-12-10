@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if form.instance.pk %}Edit{% else %}Add{% endif %} Family Member{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/options_form.css' %}">
+{% endblock %}
+{% block content %}
+<h2>{% if form.instance.pk %}Edit{% else %}Add{% endif %} Family Member</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
+</form>
+<a href="{% url 'familymember_list' %}">Back to Family Member List</a>
+{% endblock %}

@@ -1,0 +1,185 @@
+/* Base styles */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9fbfc;
+  margin: 0;
+  padding: 40px 20px;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+/* Headers */
+h2 {
+  text-align: center;
+  font-weight: 700;
+  font-size: 2.4rem;
+  margin-bottom: 30px;
+  color: #1a2732;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Form styling */
+form {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  padding: 30px 40px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(28, 40, 56, 0.1);
+  border-radius: 14px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Django form paragraphs and labels */
+form p {
+  margin-bottom: 15px;
+}
+
+form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #34495e;
+}
+
+/* Inputs, selects, textareas */
+form input[type="text"],
+form input[type="email"],
+form input[type="number"],
+form select,
+form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 1.8px solid #d1d5db;
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #2c3e50;
+  resize: vertical;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="number"]:focus,
+form select:focus,
+form textarea:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 12px rgba(0, 123, 255, 0.35);
+}
+
+/* Submit button */
+form button[type="submit"] {
+  width: 100%;
+  padding: 14px 0;
+  background-color: #007bff;
+  border: none;
+  color: white;
+  font-weight: 700;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 123, 255, 0.4);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+form button[type="submit"]:hover {
+  background-color: #0056b3;
+  box-shadow: 0 12px 30px rgba(0, 86, 179, 0.6);
+}
+
+/* Anchor tags base */
+a {
+  color: #007bff;
+  text-decoration: none;
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+  cursor: pointer;
+}
+
+/* Hover/focus for anchors */
+a:hover,
+a:focus {
+  color: #0056b3;
+  text-decoration: underline;
+  outline: none;
+}
+
+/* Buttons as anchors */
+a.button,
+a.add-btn,
+a.back-btn {
+  display: inline-block;
+  background-color: #007bff;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: 0 4px 11px rgba(0, 123, 255, 0.3);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+a.button:hover,
+a.add-btn:hover,
+a.back-btn:hover {
+  background-color: #0056b3;
+  box-shadow: 0 7px 19px rgba(0, 86, 179, 0.5);
+}
+
+/* Action links inside lists */
+ul li a {
+  margin-left: 20px;
+  font-weight: 600;
+}
+
+/* Delete link styling */
+ul li a.delete-link {
+  color: #dc3545;
+}
+
+ul li a.delete-link:hover,
+ul li a.delete-link:focus {
+  color: #a71d2a;
+  outline: none;
+}
+
+/* Search box */
+.search-box {
+  width: 100%;
+  max-width: 600px;
+  display: block;
+  margin: 0 auto 25px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1.8px solid #d1d5db;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.search-box:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  form {
+    padding: 20px 25px;
+  }
+  h2 {
+    font-size: 2rem;
+  }
+}

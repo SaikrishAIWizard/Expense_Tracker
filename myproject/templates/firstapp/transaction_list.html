@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Transactions{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/transactions.css' %}">
+<style>
+  /* Style filter inputs similar to headers */
+  .filter-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 4px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2>Transactions</h2>
+  <div class="actions">
+    <a href="{% url 'add_transaction' %}" class="button">Add New Transaction</a>
+  </div>
+
+  <div class="table-responsive">
+    <table id="transactionsTable" class="transaction-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Amount</th>
+          <th><a href="{% url 'transactiontype_list' %}">Transaction Type</a></th>
+          <th><a href="{% url 'category_list' %}">Category</a></th>
+          <th><a href="{% url 'familymember_list' %}">Family Member</a></th>
+          <th><a href="{% url 'paymentmethod_list' %}">Payment Method</a></th>
+          <th>Reference Number</th>
+          <th>Status</th>
+          <th>Notes</th>
+          <th>Actions</th>
+        </tr>
+        <!-- Filter row -->
+        <tr id="filterRow">
+          <th><input type="text" class="filter-input" placeholder="Filter Date" data-col="0"></th>
+          <th><input type="text" class="filter-input" placeholder="Filter Amount" data-col="1"></th>
+          <th><input type="text" class="filter-input" placeholder="Filter Type" data-col="2"></th>
+          <th><input type="text" class="filter-input" placeholder="Filter Category" data-col="3"></th>
+          <th><input type="text" class="filter-input" placeholder="Filter Family" data-col="4"></th>
+          <th><input type="text" class="filter-input" placeholder="Filter Payment" data-col="5"></th>
+          <th><input type="text" class="filter-input" placeholder="Filter Reference" data-col="6"></th>
+          <th><input type="text" class="filter-input" placeholder="Filter Status" data-col="7"></th>
+          <th><input type="text" class="filter-input" placeholder="Filter Notes" data-col="8"></th>
+          <!-- No filter for Actions -->
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for txn in transactions %}
+        <tr>
+          <td data-label="Date">{{ txn.transaction_date|date:"Y-m-d H:i" }}</td>
+          <td data-label="Amount">{{ txn.amount }}</td>
+          <td data-label="Transaction Type">{{ txn.transaction_type.name }}</td>
+          <td data-label="Category">{{ txn.category.name }}</td>
+          <td data-label="Family Member">{{ txn.family_member.name }}</td>
+          <td data-label="Payment Method">{{ txn.payment_method.name }}</td>
+          <td data-label="Reference Number">{{ txn.reference_number|default:"-" }}</td>
+          <td data-label="Status">{{ txn.get_status_display }}</td>
+          <td data-label="Notes">{{ txn.notes|default:"-" }}</td>
+          <td data-label="Actions" class="actions-cell">
+            <a href="{% url 'edit_transaction' txn.pk %}" class="action-link">Edit</a>
+            <a href="{% url 'delete_transaction' txn.pk %}" class="action-link delete">Delete</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="10" class="no-data">No transactions found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const filters = document.querySelectorAll('.filter-input');
+    const table = document.getElementById('transactionsTable').getElementsByTagName('tbody')[0];
+    
+    filters.forEach(input => {
+      input.addEventListener('input', () => {
+        const filterValues = Array.from(filters).map(f => f.value.toLowerCase());
+        const rows = table.getElementsByTagName('tr');
+        
+        for (let i = 0; i < rows.length; i++) {
+          const cells = rows[i].getElementsByTagName('td');
+          let showRow = true;
+          
+          for (let j = 0; j < filterValues.length; j++) {
+            if (filterValues[j]) {
+              const cellText = cells[j] ? cells[j].textContent.toLowerCase() : '';
+              if (!cellText.includes(filterValues[j])) {
+                showRow = false;
+                break;
+              }
+            }
+          }
+          rows[i].style.display = showRow ? '' : 'none';
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,155 @@
+
+
+/* General anchor styling */
+a {
+    color: #1a73e8; /* Brighter blue for visibility */
+    text-decoration: underline; /* Underlined by default */
+    margin-right: 10px;
+    font-weight: 600;
+}
+
+a:hover {
+    color: #0c47b7; /* Darker on hover */
+    text-decoration: none;
+}
+
+/* Anchor tags specifically inside table headers */
+table th a {
+    color: #ffffff; /* White text on dark header bg */
+    text-decoration: none;
+    font-weight: 700;
+}
+
+table th a:hover {
+    text-decoration: underline;
+    color: #d1eaff; /* Light blue on hover */
+}
+
+form {
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #34495e;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="date"],
+form select,
+form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    resize: vertical;
+}
+
+form textarea {
+    height: 80px;
+}
+
+form button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background-color: #2980b9;
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+form button:hover {
+    background-color: #1f618d;
+}
+
+table {
+    width: 90%;
+    margin: 0 auto 40px auto;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+table th {
+    background-color: #2980b9;
+    color: white;
+    font-weight: bold;
+}
+
+table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.confirm-delete p {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.confirm-delete form {
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+/* Style for filter input fields below table headers */
+.filter-input {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  border: 1px solid #2980b9; /* Matches table header bg color */
+  border-radius: 4px;
+  box-sizing: border-box;
+
+  /* Light background to match the table body */
+  background-color: #f9fafb;
+  color: #2c3e50;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Focus state for filter inputs for obvious interactivity */
+.filter-input:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: 0 0 6px rgba(26, 115, 232, 0.5);
+  background-color: #ffffff;
+  color: #162a45;
+}
+
+/* Placeholder styling for better hint visibility */
+.filter-input::placeholder {
+  color: #7f8c8d;
+  font-style: italic;
+}
+
+/* Add small spacing below filter inputs to separate from table */
+#filterRow th {
+  padding: 6px 15px 10px 15px; /* Slightly less than header for distinction */
+}
+
+/* Ensure no extra borders conflict between header and filter row */
+thead tr:nth-child(2) th {
+  border-top: 1px solid #2980b9;
+}

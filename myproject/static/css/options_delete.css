@@ -1,0 +1,103 @@
+/* Base styles */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9fbfc;
+  margin: 0;
+  padding: 40px 20px;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+/* Center content container */
+body > main, /* if main used */
+body > div {
+  max-width: 500px;
+  margin: 80px auto 0 auto;
+  padding: 30px 40px;
+  background: white;
+  box-shadow: 0 15px 40px rgba(28, 40, 56, 0.12);
+  border-radius: 14px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Heading */
+h3 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #bb2e2e;
+}
+
+/* Confirmation text */
+p {
+  font-size: 1.1rem;
+  color: #34495e;
+  margin-bottom: 35px;
+}
+
+p strong {
+  font-weight: 700;
+  color: #e74c3c;
+}
+
+/* Form layout */
+form {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+/* Confirm Delete button */
+form button[type="submit"] {
+  background-color: #e74c3c;
+  border: none;
+  color: white;
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 12px 28px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(231, 76, 60, 0.5);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  min-width: 140px;
+}
+
+form button[type="submit"]:hover {
+  background-color: #b92b25;
+  box-shadow: 0 10px 25px rgba(185, 43, 37, 0.6);
+}
+
+/* Cancel link styled as button */
+form a {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: #bdc3c7;
+  color: #2c3e50;
+  font-weight: 700;
+  font-size: 1.15rem;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(189, 195, 199, 0.6);
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  min-width: 140px;
+  text-align: center;
+}
+
+form a:hover {
+  background-color: #95a5a6;
+  color: #1c2833;
+  box-shadow: 0 8px 22px rgba(149, 165, 166, 0.8);
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  form {
+    flex-direction: column;
+  }
+  form button[type="submit"],
+  form a {
+    min-width: 100%;
+  }
+}

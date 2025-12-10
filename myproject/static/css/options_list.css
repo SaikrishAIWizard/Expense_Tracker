@@ -1,0 +1,130 @@
+/* Base */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9fbfc;
+  margin: 0;
+  padding: 40px 20px;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+/* Heading */
+h2 {
+  text-align: center;
+  font-weight: 700;
+  font-size: 2.4rem;
+  margin-bottom: 30px;
+  color: #1a2732;
+}
+
+/* Search box */
+.search-box {
+  width: 100%;
+  max-width: 600px;
+  display: block;
+  margin: 0 auto 30px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1.8px solid #d1d5db;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.search-box:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 8px rgba(0,123,255,0.4);
+}
+
+/* Buttons */
+.button,
+.add-btn,
+.back-btn {
+  display: inline-block;
+  background-color: #007bff;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: 0 4px 11px rgba(0,123,255,0.3);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  margin-bottom: 30px;
+}
+
+.button:hover,
+.add-btn:hover,
+.back-btn:hover {
+  background-color: #0056b3;
+  box-shadow: 0 7px 19px rgba(0,86,179,0.5);
+}
+
+/* List */
+ul {
+  max-width: 600px;
+  margin: 0 auto 40px;
+  padding: 0;
+  list-style: none;
+}
+
+/* List items */
+.family-members-list ul li {
+  background: white;
+  margin-bottom: 18px;
+  padding: 18px 24px;
+  border-radius: 12px;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  font-size: 1.1rem;
+  color: #34495e;
+  transition: box-shadow 0.3s ease, transform 0.25s ease;
+  cursor: default;
+  outline: none;
+}
+
+
+ul li:hover,
+ul li:focus {
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  transform: translateY(-4px);
+}
+
+/* Links inside list items */
+ul li a {
+  margin-left: 20px;
+  color: #007bff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+ul li a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+/* Delete link coloring */
+ul li a.delete-link {
+  color: #dc3545;
+}
+
+ul li a.delete-link:hover {
+  color: #a71d2a;
+}
+
+/* No members found */
+ul li:empty,
+ul li:empty::before {
+  font-style: italic;
+  color: #7f8c8d;
+  padding: 30px 0;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+}

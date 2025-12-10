@@ -1,0 +1,146 @@
+/* --- Container --- */
+.container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 25px 30px 35px 30px;
+  background: linear-gradient(145deg, #ffffff, #f0f4f8);
+  border-radius: 16px;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.12);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-color 0.3s ease;
+}
+
+/* --- Heading --- */
+.container h2 {
+  text-align: center;
+  color: #22313f;
+  margin-bottom: 35px;
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: 1.2px;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.1);
+}
+
+/* --- Filter row flexbox --- */
+.filter-row {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* --- Labels --- */
+label {
+  font-weight: 600;
+  color: #34495e;
+  margin-bottom: 8px;
+  font-size: 1rem;
+  user-select: none;
+}
+
+/* --- Styled select dropdowns --- */
+.styled-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: #fff;
+  border: 2px solid #ced6e0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  color: #34495e;
+  cursor: pointer;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.25s ease;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg fill='%2334495e' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px 18px;
+}
+
+.styled-select:hover,
+.styled-select:focus {
+  border-color: #2980b9;
+  box-shadow: 0 0 8px rgba(41, 128, 185, 0.4);
+  outline: none;
+  background-color: #f0f7ff;
+}
+
+/* --- Chart container --- */
+.chart-container {
+  position: relative;
+  height: 470px;
+  width: 100%;
+  border: 3px solid #dcdde1;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 30px 0;
+  background-color: #fff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.chart-container:hover {
+  border-color: #2980b9;
+  box-shadow: 0 8px 25px rgba(41, 128, 185, 0.18);
+}
+
+/* --- Canvas --- */
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 14px;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px 20px 30px 20px;
+  }
+
+  .filter-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .styled-select {
+    width: 100%;
+  }
+
+  .chart-container {
+    height: 360px;
+    margin: 20px 0;
+  }
+}
+
+/* --- Chart.js legend tweaks --- */
+.chartjs-render-monitor {
+  border-radius: 14px;
+}
+
+/* --- Tooltip enhancements --- */
+.chartjs-tooltip {
+  font-weight: 600 !important;
+  color: #222 !important;
+  background: #f0f4f8 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* --- Chart labels, if needed --- */
+.chart-label {
+  font-weight: 600;
+  color: #22313f;
+}

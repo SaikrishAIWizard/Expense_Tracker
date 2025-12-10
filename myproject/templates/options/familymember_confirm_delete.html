@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Delete Family Member{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/options_delete.css' %}">
+{% endblock %}
+{% block content %}
+<h3>Confirm Delete</h3>
+<p>Are you sure you want to delete family member: <strong>{{ family_member.name }}</strong>?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Yes, Delete</button>
+  <a href="{% url 'familymember_list' %}">Cancel</a>
+</form>
+{% endblock %}

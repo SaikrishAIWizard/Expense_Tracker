@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Family Members{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/options_list.css' %}">
+{% endblock %}
+{% block content %}
+<h2>Family Members</h2>
+
+<a href="{% url 'familymember_add' %}" class="button add-btn">Add New Family Member</a>
+<div class="family-members-list">
+<ul>
+  {% for member in family_members %}
+  <li tabindex="0">{{ member.name }}
+    - <a href="{% url 'familymember_edit' member.pk %}">Edit</a>
+    - <a href="{% url 'familymember_delete' member.pk %}" class="delete-link">Delete</a>
+  </li>
+  {% empty %}
+  <li>No Family Members found.</li>
+  {% endfor %}
+</ul>
+</div>
+
+<a href="{% url 'transaction_list' %}" class="button back-btn">Back to Transactions</a>
+
+{% endblock %}
+
+{% block extra_js %}
+{{ block.super }}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const searchInput = document.getElementById('searchInput');
+  const listItems = document.querySelectorAll('ul li');
+
+  searchInput.addEventListener('input', function () {
+    const filter = this.value.toLowerCase();
+    listItems.forEach(li => {
+      const name = li.firstChild.textContent.toLowerCase();
+      li.style.display = name.includes(filter) ? '' : 'none';
+    });
+  });
+
+  // Delete confirmation
+  const deleteLinks = document.querySelectorAll('.delete-link');
+  deleteLinks.forEach(link => {
+    link.addEventListener('click', function (e) {
+      if(!confirm("Are you sure you want to delete this family member?")) {
+        e.preventDefault();
+      }
+    });
+  });
+});
+</script>
+{% endblock %}
